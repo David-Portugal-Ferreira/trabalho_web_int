@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Manrope', sans-serif;
+  --color-navy-900: #0e2238;
+  --color-navy-800: #12304f;
+  --color-brand: #2a6399;
+  --color-sky: #5b8cbc;
+  --color-gold: #f0c987;
+  --color-copper: #b5712a;
+  --color-cream: #f7f4ee;
+  --color-ink: #1e2b3a;
+  --color-slate: #5a6878;
+  --color-line: #dde3ea;
+}
+
+body { @apply bg-cream text-ink font-sans antialiased; }
+.dark body { background: #0b1826; color: #e6edf4; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

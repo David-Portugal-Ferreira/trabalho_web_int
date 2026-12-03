@@ -1,6 +1,7 @@
 import { GoogleLogin, GoogleOAuthProvider, type CredentialResponse } from "@react-oauth/google";
 import type { OAuthConnectionProps } from "./OAuthConnectionProps.ts";
 import type { SessionUser } from "../contexts/SessionContext.tsx";
+import { TOKEN_KEY } from "../services/apiClient";
 
 function parseSessionUsersFromIdToken(idToken: string): SessionUser {
     if (!idToken) {
@@ -32,6 +33,7 @@ export default function GoogleConnection(props: OAuthConnectionProps) {
             }
 
             const user = parseSessionUsersFromIdToken(response.credential);
+            localStorage.setItem(TOKEN_KEY, response.credential);
             props.onLoginSuccess(user, response.credential);
         } catch (cause) {
             props.onLoginFailure(cause instanceof Error ? cause.message : "Unknown error");
