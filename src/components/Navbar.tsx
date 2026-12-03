@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '../contexts/SessionContext'
@@ -11,6 +11,9 @@ export default function Navbar() {
   const { theme, toggle } = useTheme()
   const [modal, setModal] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [imgError, setImgError] = useState(false)
+
+  useEffect(() => { setImgError(false) }, [user?.picture])
 
   const link = 'py-3 font-semibold hover:text-copper'
   const ghost = 'grid size-11 place-items-center rounded-full border border-white/25 text-sm font-semibold hover:bg-white/10'
@@ -37,8 +40,8 @@ export default function Navbar() {
           ) : (
             <div className="relative">
               <button onClick={() => setMenu(m => !m)} className="flex min-h-11 items-center gap-2.5 font-semibold">
-                {user.picture
-                  ? <img src={user.picture} alt="" className="size-10 rounded-full object-cover" />
+                {user.picture && !imgError
+                  ? <img src={user.picture} alt="" referrerPolicy="no-referrer" onError={() => setImgError(true)} className="size-10 rounded-full object-cover" />
                   : <span className="grid size-10 place-items-center rounded-full bg-gold font-bold text-navy-800">{(user.name || user.email || 'U').charAt(0).toUpperCase()}</span>}
                 {(user.name || user.email || '').split(' ')[0]} ▾
               </button>
