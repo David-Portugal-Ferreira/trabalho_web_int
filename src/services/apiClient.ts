@@ -1,4 +1,4 @@
-const BASE_URL = 'https://ipt-int-web-api-2im4.onrender.com'
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://ipt-int-web-api.onrender.com'
 
 export const TOKEN_KEY = 'authToken'
 
@@ -18,7 +18,7 @@ export interface PageParams {
   page?: number // >= 1, default 1
   size?: number // 1..100, default 20
   sort?: string // "campo:asc,outro:desc"
-  filter?: Filter // ex.: { category: 1, price: { $gt: 100000 } }
+  filter?: Filter // ex.: { category: 'Moradia', price: { $gt: 100000 } }
 }
 
 // Serializa filtros no estilo deepObject: filter[price][$gt]=100000

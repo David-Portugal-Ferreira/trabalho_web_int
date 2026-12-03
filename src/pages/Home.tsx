@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { properties, categoryGradient, type Category } from '../data/properties'
+import { categoryGradient, type Category } from '../data/properties'
+import { useCategoryCounts } from '../hooks/useProperties'
 import HeroSection from '../components/home/HeroSection'
 import ServicesSection from '../components/home/ServicesSection'
 import CategoriesSection from '../components/home/CategoriesSection'
@@ -17,8 +18,11 @@ const CONTACT_FIELDS: ContactFieldConfig[] = [
   { name: 'message', label: 'Mensagem', type: 'textarea', rows: 4 },
 ]
 
+const CATEGORIES = Object.keys(categoryGradient) as Category[]
+
 export default function Home() {
   const { t } = useTranslation()
+  const counts = useCategoryCounts(CATEGORIES)
 
   const serviceItems = useMemo(
     () =>
@@ -31,14 +35,9 @@ export default function Home() {
   )
 
   const categoryItems = useMemo(() => {
-    const counts = properties.reduce<Partial<Record<Category, number>>>((acc, property) => {
-      acc[property.category] = (acc[property.category] ?? 0) + 1
-      return acc
-    }, {})
-
     const exploreLabel = t('cats.explore')
 
-    return (Object.keys(categoryGradient) as Category[]).map(category => ({
+    return CATEGORIES.map(category => ({
       id: category,
       to: `/imoveis?cat=${category}`,
       title: t(`cats.${category}`),
@@ -46,7 +45,7 @@ export default function Home() {
       exploreLabel,
       background: categoryGradient[category],
     }))
-  }, [t])
+  }, [counts, t])
 
   return (
     <>

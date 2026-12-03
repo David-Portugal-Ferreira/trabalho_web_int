@@ -25,7 +25,7 @@ const SPEC_DEFINITIONS: Record<string, SpecExtractor> = {
   area: {
     key: 'area',
     labelKey: 'specs.area',
-    format: p => `${p.area} m²`,
+    format: p => (typeof p.area === 'number' ? `${p.area} m²` : undefined),
   },
   landArea: {
     key: 'landArea',
@@ -128,7 +128,9 @@ export function getPropertySpecs(
   mode: 'card' | 'detail',
   t: TFunction,
 ): SpecEntry[] {
-  const keys = CATEGORY_SPEC_KEYS[property.category][mode]
+  const categoryConfig = CATEGORY_SPEC_KEYS[property.category]
+  if (!categoryConfig) return []
+  const keys = categoryConfig[mode]
   const entries: SpecEntry[] = []
 
   for (const key of keys) {
@@ -149,14 +151,21 @@ const priceFormatter = new Intl.NumberFormat('pt-PT', {
   maximumFractionDigits: 0,
 })
 
-export function formatPrice(price: number): string {
+export function formatPrice(price: number | undefined): string {
+  if (typeof price !== 'number' || Number.isNaN(price)) return '—'
   return priceFormatter.format(price)
+}
+
+export function formatLocation(property: Property): string {
+  const primary = [property.parish, property.council].filter(Boolean).join(', ')
+  return [primary, property.district].filter(Boolean).join(' · ')
 }
 
 export function getPropertyTitle(property: Property, t: TFunction): string {
   if (property.title) return property.title
   const categoryLabel = t(`cats.${property.category}`)
-  return property.typology
-    ? `${categoryLabel} ${property.typology} · ${property.parish}`
-    : `${categoryLabel} · ${property.parish}`
+  const suffix = property.parish || property.council || property.district
+  if (property.typology && suffix) return `${categoryLabel} ${property.typology} · ${suffix}`
+  if (suffix) return `${categoryLabel} · ${suffix}`
+  return categoryLabel
 }

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { categoryGradient } from '../../data/properties'
 import type { Property } from '../../types/properties'
-import { formatPrice, getPropertySpecs, getPropertyTitle } from '../../utils/propertySpecs'
+import { formatLocation, formatPrice, getPropertySpecs, getPropertyTitle } from '../../utils/propertySpecs'
 
 interface PropertyCardProps {
   property: Property
@@ -42,7 +42,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             {title}
           </h2>
           <p className="text-sm text-slate dark:text-white/70">
-            {property.parish}, {property.council} · {property.district}
+            {formatLocation(property)}
           </p>
         </div>
 

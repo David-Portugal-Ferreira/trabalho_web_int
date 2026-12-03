@@ -1,7 +1,7 @@
 export type Category = 'Moradia' | 'Terreno' | 'Apartamento' | 'Ruina'
 
 export interface Property {
-  id: number
+  id: string | number
   category: Category
   title?: string
   district: string
