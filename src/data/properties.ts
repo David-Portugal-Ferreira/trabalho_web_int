@@ -1,26 +1,163 @@
-export type Category = 'Moradia' | 'Terreno' | 'Apartamento' | 'Ruina'
+import type { Category, Property } from '../types/properties'
 
-export interface Property {
-  id: number
-  category: Category
-  district: string
-  council: string
-  parish: string
-  typology: string
-  area: number
-  price: number
-}
+export type { Category, Property }
 
 // Dados de exemplo. Na fase 2 vêm da API (GET /properties).
 export const properties: Property[] = [
-  { id: 0, category: 'Moradia', district: 'Porto', council: 'Maia', parish: 'Nogueira', typology: 'T4', area: 240, price: 420000 },
-  { id: 1, category: 'Apartamento', district: 'Porto', council: 'Porto', parish: 'Paranhos', typology: 'T2', area: 95, price: 235000 },
-  { id: 2, category: 'Terreno', district: 'Braga', council: 'Braga', parish: 'Maximinos', typology: '', area: 800, price: 90000 },
-  { id: 3, category: 'Ruina', district: 'Braga', council: 'Guimarães', parish: 'Azurém', typology: '', area: 180, price: 65000 },
-  { id: 4, category: 'Moradia', district: 'Lisboa', council: 'Sintra', parish: 'Colares', typology: 'T3', area: 200, price: 560000 },
-  { id: 5, category: 'Apartamento', district: 'Lisboa', council: 'Cascais', parish: 'Alcabideche', typology: 'T3', area: 120, price: 390000 },
-  { id: 6, category: 'Terreno', district: 'Viseu', council: 'Viseu', parish: 'Repeses', typology: '', area: 1500, price: 55000 },
-  { id: 7, category: 'Apartamento', district: 'Porto', council: 'Maia', parish: 'Nogueira', typology: 'T1', area: 60, price: 150000 },
+  {
+    id: 0,
+    category: 'Moradia',
+    title: 'Moradia T4 com Jardim em Nogueira',
+    district: 'Porto',
+    council: 'Maia',
+    parish: 'Nogueira',
+    typology: 'T4',
+    area: 240,
+    price: 420000,
+    bedrooms: 4,
+    bathrooms: 3,
+    floors: 2,
+    landArea: 520,
+    garage: true,
+    energyClass: 'A',
+    description:
+      'Moradia contemporânea de duas frentes com excelente exposição solar, jardim privativo e garagem fechada para duas viaturas.',
+    features: ['Jardim privativo', 'Garagem dupla', 'Suite com closet', 'Bomba de calor'],
+  },
+  {
+    id: 1,
+    category: 'Apartamento',
+    title: 'Apartamento T2 Renovado em Paranhos',
+    district: 'Porto',
+    council: 'Porto',
+    parish: 'Paranhos',
+    typology: 'T2',
+    area: 95,
+    price: 235000,
+    bedrooms: 2,
+    bathrooms: 2,
+    floor: 3,
+    elevator: true,
+    parking: true,
+    energyClass: 'B',
+    description:
+      'Apartamento luminoso junto ao polo universitário, com cozinha equipada, varanda orientada a sul e lugar de garagem.',
+    features: ['Varanda a sul', 'Cozinha equipada', 'Ar condicionado', 'Arrumos'],
+  },
+  {
+    id: 2,
+    category: 'Terreno',
+    title: 'Terreno Urbano em Maximinos',
+    district: 'Braga',
+    council: 'Braga',
+    parish: 'Maximinos',
+    typology: '',
+    area: 800,
+    price: 90000,
+    landType: 'Urbano',
+    buildable: true,
+    frontage: 22,
+    infrastructure: true,
+    description:
+      'Lote plano com ótima acessibilidade e todas as infraestruturas à face da via, ideal para moradia unifamiliar.',
+    features: ['Água e saneamento', 'Eletricidade na via', 'Zona calma', 'Bons acessos'],
+  },
+  {
+    id: 3,
+    category: 'Ruina',
+    title: 'Ruína em Pedra para Reconstrução em Azurém',
+    district: 'Braga',
+    council: 'Guimarães',
+    parish: 'Azurém',
+    typology: '',
+    area: 180,
+    price: 65000,
+    landArea: 640,
+    floors: 2,
+    projectApproved: true,
+    access: 'Acesso asfaltado',
+    description:
+      'Construção tradicional em granito com paredes estruturais preservadas, inserida em lote soalheiro a minutos do centro histórico.',
+    features: ['Pedra original', 'Projeto aprovado', 'Vistas desafogadas', 'Poço de água'],
+  },
+  {
+    id: 4,
+    category: 'Moradia',
+    title: 'Moradia T3 junto à Serra em Colares',
+    district: 'Lisboa',
+    council: 'Sintra',
+    parish: 'Colares',
+    typology: 'T3',
+    area: 200,
+    price: 560000,
+    bedrooms: 3,
+    bathrooms: 3,
+    floors: 2,
+    landArea: 900,
+    garage: true,
+    energyClass: 'A+',
+    description:
+      'Moradia isolada envolvida por natureza, com amplas zonas envidraçadas, terraço e proximidade às praias da região.',
+    features: ['Lote 900 m²', 'Painéis solares', 'Lareira com recuperador', 'Terraço'],
+  },
+  {
+    id: 5,
+    category: 'Apartamento',
+    title: 'Apartamento T3 Espaçoso em Alcabideche',
+    district: 'Lisboa',
+    council: 'Cascais',
+    parish: 'Alcabideche',
+    typology: 'T3',
+    area: 120,
+    price: 390000,
+    bedrooms: 3,
+    bathrooms: 2,
+    floor: 2,
+    elevator: true,
+    parking: true,
+    energyClass: 'B-',
+    description:
+      'Apartamento familiar em condomínio tranquilo, com sala ampla, duas varandas e fácil acesso à A5 e praias de Cascais.',
+    features: ['Duas varandas', 'Condomínio fechado', 'Box fechada', 'Suite'],
+  },
+  {
+    id: 6,
+    category: 'Terreno',
+    title: 'Terreno Amplo em Repeses',
+    district: 'Viseu',
+    council: 'Viseu',
+    parish: 'Repeses',
+    typology: '',
+    area: 1500,
+    price: 55000,
+    landType: 'Misto',
+    buildable: true,
+    frontage: 30,
+    infrastructure: false,
+    description:
+      'Terreno com excelente frente de estrada e declive suave, perfeito para projeto habitacional ou agrícola sustentável.',
+    features: ['Frente de 30 m', 'Exposição nascente/poente', 'Zona residencial'],
+  },
+  {
+    id: 7,
+    category: 'Apartamento',
+    title: 'Apartamento T1 Prático em Nogueira',
+    district: 'Porto',
+    council: 'Maia',
+    parish: 'Nogueira',
+    typology: 'T1',
+    area: 60,
+    price: 150000,
+    bedrooms: 1,
+    bathrooms: 1,
+    floor: 1,
+    elevator: false,
+    parking: true,
+    energyClass: 'C',
+    description:
+      'Apartamento funcional em ótimo estado de conservação, próximo de comércio local, transportes e principais vias.',
+    features: ['Lugar de garagem', 'Roupeiros embutidos', 'Vidros duplos'],
+  },
 ]
 
 export const categoryGradient: Record<Category, string> = {
