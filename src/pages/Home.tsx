@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { categoryGradient, type Category } from '../data/properties'
+import { categoryGradient, type Category } from '../types/properties'
 import { useCategoryCounts } from '../hooks/useProperties'
 import HeroSection from '../components/home/HeroSection'
 import ServicesSection from '../components/home/ServicesSection'

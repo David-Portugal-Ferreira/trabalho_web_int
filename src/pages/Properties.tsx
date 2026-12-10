@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { categoryGradient } from '../data/properties'
+import { categoryGradient } from '../types/properties'
 import type { Category } from '../types/properties'
 import { useProperties } from '../hooks/useProperties'
 import PropertyCard from '../components/properties/PropertyCard'

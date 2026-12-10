@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'https://ipt-int-web-api.onrender.com'
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://ipt-int-web-api-2im4.onrender.com'
 
 export const TOKEN_KEY = 'authToken'
 
