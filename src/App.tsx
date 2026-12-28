@@ -4,6 +4,8 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
+import Properties from './pages/Properties'
+import PropertyDetail from './pages/PropertyDetail'
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation()
@@ -22,8 +24,8 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/imoveis" element={<Placeholder title="Imóveis" />} />
-          <Route path="/imoveis/:id" element={<Placeholder title="Detalhe do imóvel" />} />
+          <Route path="/imoveis" element={<Properties />} />
+          <Route path="/imoveis/:id" element={<PropertyDetail />} />
           <Route path="/perfil" element={<Placeholder title="O meu perfil" />} />
         </Routes>
       </main>
