@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
 import Properties from './pages/Properties'
 import PropertyDetail from './pages/PropertyDetail'
+import Profile from './pages/Profile'
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation()
@@ -26,7 +27,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/imoveis" element={<Properties />} />
           <Route path="/imoveis/:id" element={<PropertyDetail />} />
-          <Route path="/perfil" element={<Placeholder title="O meu perfil" />} />
+          <Route path="/perfil" element={<Profile />} />
         </Routes>
       </main>
       <Footer />

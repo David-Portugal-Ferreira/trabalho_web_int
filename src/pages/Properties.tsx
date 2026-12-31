@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { categoryGradient, properties, type Category } from '../data/properties'
+import FavoriteButton from '../components/FavoriteButton'
 
 const categories: Category[] = ['Moradia', 'Terreno', 'Apartamento', 'Ruina']
 const districts = [...new Set(properties.map(property => property.district))].sort()
@@ -388,8 +389,12 @@ export default function Properties() {
           {visibleProperties.length ? (
             <div className={viewMode === 'cards' ? 'mx-auto flex w-full max-w-[1112px] flex-wrap justify-center gap-6' : 'mx-auto flex max-w-5xl flex-col gap-3'}>
           {visibleProperties.map(property => (
-            <Link
+            <article
               key={property.id}
+              className={`relative w-full ${viewMode === 'cards' ? 'max-w-[260px]' : ''}`}
+            >
+              <FavoriteButton propertyId={property.id} className="absolute right-3 top-3 z-10" />
+              <Link
               to={`/imoveis/${property.id}`}
               className={viewMode === 'cards'
                 ? 'group flex w-full max-w-[260px] flex-col overflow-hidden rounded-lg border border-line bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#12243a]'
@@ -406,13 +411,18 @@ export default function Properties() {
                 <div>
                   <h2 className="text-xl font-semibold">{property.parish}</h2>
                   <p className="mt-1 text-slate">{property.council}, {property.district}</p>
-                  {(property.category === 'Moradia' || property.category === 'Apartamento') && property.typology && (
-                    <p className="mt-2 text-sm font-semibold text-brand dark:text-gold">{property.typology}</p>
-                  )}
                   <dl className="mt-4 border-t border-line pt-3 dark:border-white/10">
-                    <div className="flex items-baseline gap-2">
-                      <dt className="text-sm text-slate">{t('properties.area')}</dt>
-                      <dd className="font-semibold text-ink dark:text-white">{property.area} m²</dd>
+                    <div className="flex min-h-7 items-center justify-between gap-3">
+                      <div className="flex items-baseline gap-2">
+                        <dt className="text-sm text-slate">{t('properties.area')}</dt>
+                        <dd className="font-semibold text-ink dark:text-white">{property.area} m²</dd>
+                      </div>
+                      {(property.category === 'Moradia' || property.category === 'Apartamento') && property.typology && (
+                        <div className="flex items-center gap-2">
+                          <dt className="sr-only">{t('properties.typologyFilter')}</dt>
+                          <dd className="rounded-full bg-cream px-2.5 py-1 text-sm font-semibold text-brand dark:bg-white/10 dark:text-gold">{property.typology}</dd>
+                        </div>
+                      )}
                     </div>
                   </dl>
                 </div>
@@ -423,7 +433,8 @@ export default function Properties() {
                   <span className="text-sm font-semibold text-brand dark:text-gold">{t('properties.view')} →</span>
                 </div>
               </div>
-            </Link>
+              </Link>
+            </article>
           ))}
             </div>
           ) : (

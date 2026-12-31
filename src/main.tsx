@@ -6,13 +6,16 @@ import './i18n'
 import App from './App'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { SessionProvider } from './contexts/SessionContext'
+import { FavoritesProvider } from './contexts/FavoritesContext'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
       <ThemeProvider>
         <SessionProvider>
-          <App />
+          <FavoritesProvider>
+            <App />
+          </FavoritesProvider>
         </SessionProvider>
       </ThemeProvider>
     </BrowserRouter>

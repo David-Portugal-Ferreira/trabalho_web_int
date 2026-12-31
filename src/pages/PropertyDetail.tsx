@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { categoryGradient, properties } from '../data/properties'
+import FavoriteButton from '../components/FavoriteButton'
 
 export default function PropertyDetail() {
   const { t, i18n } = useTranslation()
@@ -83,7 +84,10 @@ export default function PropertyDetail() {
         <section aria-labelledby="property-title" className="flex flex-col gap-7">
           <header>
             <p className="mb-2 text-sm font-semibold uppercase text-copper">{t(`cats.${property.category}`)}</p>
-            <h1 id="property-title" className="font-display text-4xl font-medium">{title}</h1>
+            <div className="flex items-start justify-between gap-4">
+              <h1 id="property-title" className="font-display text-4xl font-medium">{title}</h1>
+              <FavoriteButton propertyId={property.id} />
+            </div>
             <p className="mt-3 text-lg text-slate">{property.parish}, {property.council}, {property.district}</p>
             <p className="mt-5 font-display text-3xl font-semibold text-navy-800 dark:text-gold">{price}</p>
           </header>
