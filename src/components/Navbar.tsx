@@ -7,7 +7,7 @@ import AuthModal from './AuthModal'
 
 export default function Navbar() {
   const { t, i18n } = useTranslation()
-  const { user, logout } = useSession()
+  const { user, displayName, logout } = useSession()
   const { theme, toggle } = useTheme()
   const [modal, setModal] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -42,8 +42,8 @@ export default function Navbar() {
               <button onClick={() => setMenu(m => !m)} className="flex min-h-11 items-center gap-2.5 font-semibold">
                 {user.picture && !imgError
                   ? <img src={user.picture} alt="" referrerPolicy="no-referrer" onError={() => setImgError(true)} className="size-10 rounded-full object-cover" />
-                  : <span className="grid size-10 place-items-center rounded-full bg-gold font-bold text-navy-800">{(user.name || user.email || 'U').charAt(0).toUpperCase()}</span>}
-                {(user.name || user.email || '').split(' ')[0]} ▾
+                  : <span className="grid size-10 place-items-center rounded-full bg-gold font-bold text-navy-800">{(displayName || user.name || user.email || 'U').charAt(0).toUpperCase()}</span>}
+                {(displayName || user.name || user.email || '').split(' ')[0]} ▾
               </button>
               {menu && (
                 <div className="absolute right-0 top-14 flex min-w-56 flex-col rounded-2xl bg-white p-2 text-ink shadow-2xl dark:bg-[#12243a] dark:text-white" onClick={() => setMenu(false)}>

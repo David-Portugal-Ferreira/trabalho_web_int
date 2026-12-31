@@ -10,6 +10,7 @@ const pt = {
   footer: { about: 'Mediação imobiliária com a calma e o respeito de quem sabe que uma casa é o início de uma vida.', rights: 'Todos os direitos reservados.' },
   theme: { toDark: 'Mudar para modo escuro', toLight: 'Mudar para modo claro' },
   favorites: { add: 'Guardar nos favoritos', remove: 'Remover dos favoritos', empty: 'Ainda não guardou nenhum imóvel.', loginRequired: 'Inicie sessão para ver os seus imóveis guardados.' },
+  profile: { tabsLabel: 'Secções do perfil', favoritesTab: 'Os meus favoritos', accountTab: 'Dados da conta', accountTitle: 'Nome apresentado', displayName: 'Nome ou alcunha', displayNameHelp: 'Este nome aparece no seu perfil e no menu da conta. O nome da sua conta Google não será alterado.', saveName: 'Guardar nome', nameSaved: 'Nome atualizado.' },
 }
 const en = {
   nav: { about: 'What we do', products: 'Products', contacts: 'Contact', properties: 'Properties', login: 'Log in / Sign up', profile: 'My profile', saved: 'Saved properties', settings: 'Account settings', logout: 'Log out' },
@@ -20,6 +21,7 @@ const en = {
   footer: { about: 'Real estate with the calm and care of people who know a home is the start of a life.', rights: 'All rights reserved.' },
   theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
   favorites: { add: 'Save to favorites', remove: 'Remove from favorites', empty: 'You have not saved any properties yet.', loginRequired: 'Log in to see your saved properties.' },
+  profile: { tabsLabel: 'Profile sections', favoritesTab: 'My saved properties', accountTab: 'Account details', accountTitle: 'Display name', displayName: 'Name or nickname', displayNameHelp: 'This name appears on your profile and account menu. Your Google account name will not be changed.', saveName: 'Save name', nameSaved: 'Name updated.' },
 }
 
 i18n.use(initReactI18next).init({

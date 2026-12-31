@@ -14,9 +14,11 @@ interface SessionContextValue {
     isLoading: boolean;
     error: string | null;
     user: SessionUser | null;
+    displayName: string;
     startLogin: () => void;
     onLoginCompleted: (user: SessionUser, token: string) => void;
     onLoginFailure: (message: string) => void;
+    updateDisplayName: (name: string) => void;
     logout: () => void;
 }
 
@@ -28,6 +30,10 @@ function setIdToken(token: string | null) {
     } else {
         localStorage.removeItem(TOKEN_KEY);
     }
+}
+
+function readDisplayName(user: SessionUser) {
+    return localStorage.getItem(`cn_display_name_${user.sub}`) || user.name || user.email || "";
 }
 
 function loadInitialUser(): SessionUser | null {
@@ -63,6 +69,7 @@ function loadInitialUser(): SessionUser | null {
 export function SessionProvider({ children }: { children: ReactNode }) {
     const [isLoading, setIsLoading] = useState(false);
     const [user, setUser] = useState<SessionUser | null>(loadInitialUser);
+    const [displayName, setDisplayName] = useState(() => user ? readDisplayName(user) : "");
     const [error, setError] = useState<string | null>(null);
 
     const startLogin = useCallback(() => {
@@ -72,6 +79,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
     const onLoginCompleted = useCallback((loggedUser: SessionUser, token: string) => {
         setUser(loggedUser);
+        setDisplayName(readDisplayName(loggedUser));
         setError(null);
         setIdToken(token);
         setIsLoading(false);
@@ -82,9 +90,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setIsLoading(false);
     }, []);
 
+    const updateDisplayName = useCallback((name: string) => {
+        if (!user) return;
+        const trimmedName = name.trim();
+        if (!trimmedName) return;
+
+        localStorage.setItem(`cn_display_name_${user.sub}`, trimmedName);
+        setDisplayName(trimmedName);
+    }, [user]);
+
     const logout = useCallback(() => {
         setError(null);
         setUser(null);
+        setDisplayName("");
         setIdToken(null);
         setIsLoading(false);
     }, []);
@@ -95,10 +113,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                 isAuthenticated: user !== null,
                 isLoading,
                 user,
+                displayName,
                 error,
                 startLogin,
                 onLoginCompleted,
                 onLoginFailure,
+                updateDisplayName,
                 logout,
             }}
         >
